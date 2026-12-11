@@ -10,7 +10,7 @@
     <div class="links">
         {% if project.demo %}
         <a class="btn" href="{{ project.demo }}" target="_blank" rel="noopener">
-            {% if project.slug == 'movie-trailer' %}Watch on YouTube{% else %}Live application{% endif %} ↗
+            {% if project.slug == 'movie-trailer' %}Watch on YouTube{% elif project.slug == 'job-search' %}View Google Sheets results{% else %}Live application{% endif %} ↗
         </a>
         {% endif %}
         {% if project.github %}
@@ -27,7 +27,7 @@
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen></iframe>
     </div>
-    {% elif project.image %}
+    {% elif project.image and project.slug != 'job-search' %}
     <div class="device detail-device">
         <div class="chrome">● ● ●</div>
         <img src="{% static project.image %}" alt="{{ project.title }} project screenshot">
@@ -61,9 +61,24 @@
         {% endfor %}
     </div>
     {% elif project.slug == 'job-search' %}
-    <!-- TODO: Add sanitized final JSON export link and actual workflow screenshot; confirm LangChain implementation. -->
-    <div class="diagram">Search query → Agent → Adzuna → Results log</div>
-    <p class="muted">Course workflow concept; implementation evidence to be added.</p>
+    <h2>From a search prompt to structured results.</h2>
+    <div class="diagram">User prompt → LangChain search agent → Adzuna API → LangChain Sheets agent → Google Sheets</div>
+    <p>In a successful demonstration, I searched for finance internships in Houston, Texas. The agent returned 11 job listings and saved all 11 to Google Sheets. Existing Adzuna job IDs are updated rather than inserted again.</p>
+    <div class="case-grid" style="margin-top:28px;">
+        <div><span class="eyebrow">DEMONSTRATION RESULT</span><h2>11 listings saved</h2><p>11 new records, 0 existing records updated in this run.</p></div>
+        <div><span class="eyebrow">SYSTEM ARCHITECTURE</span><h2>2 LangChain agents</h2><p>One searches for jobs; the other saves structured results.</p></div>
+    </div>
+    <figure class="device detail-device">
+        <div class="chrome">● ● ● / VS Code terminal</div>
+        <img src="{% static 'portfolio/images/job_search_terminal.webp' %}" alt="Python terminal showing the Houston finance internship search and successful saving of 11 job listings" loading="lazy">
+        <figcaption style="padding:12px;">01 / Successful agent execution (authorization details omitted)</figcaption>
+    </figure>
+    <figure class="device detail-device">
+        <div class="chrome">● ● ● / Google Sheets</div>
+        <img src="{% static 'portfolio/images/job_search_results.webp' %}" alt="Google Sheets Jobs tab containing 11 job listings returned by the agent" loading="lazy">
+        <figcaption style="padding:12px;">02 / Actual structured job-search results</figcaption>
+    </figure>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/140skE9ZAvSjOAr8qn2jGLesdOG8S0jQKIm82pfPWPxQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View Google Sheets results ↗</a>
     {% elif project.slug == 'digit-classification' %}
     <div class="diagram">Labeled digits → Train → Predict → Evaluate</div>
     <h2>Handwritten Digit Dataset</h2>
