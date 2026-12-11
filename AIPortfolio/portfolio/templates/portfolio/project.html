@@ -10,7 +10,8 @@
     <div class="links">
         {% if project.demo %}
         <a class="btn" href="{{ project.demo }}" target="_blank" rel="noopener">
-            {% if project.slug == 'movie-trailer' %}Watch on YouTube{% elif project.slug == 'job-search' %}View Google Sheets results{% else %}Live application{% endif %} ↗
+            {% if project.slug == 'movie-trailer' %}Watch on YouTube{% elif project.slug == 'job-search' %}View Google
+            Sheets results{% else %}Live application{% endif %} ↗
         </a>
         {% endif %}
         {% if project.github %}
@@ -21,11 +22,10 @@
 <section class="section case">
     {% if project.slug == 'movie-trailer' %}
     <div class="video">
-        <iframe src="https://www.youtube.com/embed/qiNr-0UpFIA"
-                title="Fateful Night in Foster trailer"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/qiNr-0UpFIA" title="Fateful Night in Foster trailer"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
     </div>
     {% elif project.image and project.slug != 'job-search' %}
     <div class="device detail-device">
@@ -34,24 +34,46 @@
     </div>
     {% endif %}
     <div class="case-grid">
-        <div><span class="eyebrow">01 / BUSINESS PROBLEM</span><h2>The challenge</h2><p>{{ project.description }}</p></div>
-        <div><span class="eyebrow">02 / TECHNOLOGY</span><h2>Tools used</h2><p>{{ project.tools_used }}</p></div>
-        <div><span class="eyebrow">03 / SOLUTION</span><h2>Key features</h2><p>{{ project.features }}</p></div>
-        <div><span class="eyebrow">04 / CONTRIBUTION</span><h2>My role</h2>
+        <div><span class="eyebrow">01 / BUSINESS PROBLEM</span>
+            <h2>The challenge</h2>
+            <p>{{ project.description }}</p>
+        </div>
+        <div><span class="eyebrow">02 / TECHNOLOGY</span>
+            <h2>Tools used</h2>
+            <p>{{ project.tools_used }}</p>
+        </div>
+        <div><span class="eyebrow">03 / SOLUTION</span>
+            <h2>Key features</h2>
+            <p>{{ project.features }}</p>
+        </div>
+        <div><span class="eyebrow">04 / CONTRIBUTION</span>
+            <h2>My role</h2>
             {% if project.slug == 'digit-classification' %}
-            <p>Completed the classroom handwritten digit classification exercise and generated visuals of the dataset and confusion matrix.</p>
+            <p>Completed the classroom handwritten digit classification exercise and generated visuals of the dataset
+                and confusion matrix.</p>
             {% else %}
             <p>{{ project.contribution }}</p>
             {% endif %}
         </div>
-        <div><span class="eyebrow">05 / PROBLEM SOLVING</span><h2>Biggest challenge</h2><p>{{ project.challenges }}</p></div>
-        <div><span class="eyebrow">06 / REFLECTION</span><h2>What I learned</h2><p>{{ project.lessons_learned }}</p></div>
+        <div><span class="eyebrow">05 / PROBLEM SOLVING</span>
+            <h2>Biggest challenge</h2>
+            <p>{{ project.challenges }}</p>
+        </div>
+        <div><span class="eyebrow">06 / REFLECTION</span>
+            <h2>What I learned</h2>
+            <p>{{ project.lessons_learned }}</p>
+        </div>
     </div>
     {% if project.slug == 'handyman' %}
     <h2>From request to response.</h2>
     <div class="evidence">
-        <figure><img src="{% static 'portfolio/images/form.webp' %}" alt="Customer request form"><figcaption>01 / Customer intake</figcaption></figure>
-        <figure><img src="{% static 'portfolio/images/quote.webp' %}" alt="Automated customer quote with three appointment choices"><figcaption>02 / Automated quote</figcaption></figure>
+        <figure><img src="{% static 'portfolio/images/form.webp' %}" alt="Customer request form">
+            <figcaption>01 / Customer intake</figcaption>
+        </figure>
+        <figure><img src="{% static 'portfolio/images/quote.webp' %}"
+                alt="Automated customer quote with three appointment choices">
+            <figcaption>02 / Automated quote</figcaption>
+        </figure>
     </div>
     {% elif project.slug == 'movie-trailer' %}
     <h2>Visual development.</h2>
@@ -62,32 +84,52 @@
     </div>
     {% elif project.slug == 'job-search' %}
     <h2>From a search prompt to structured results.</h2>
-    <div class="diagram">User prompt → LangChain search agent → Adzuna API → LangChain Sheets agent → Google Sheets</div>
-    <p>In a successful demonstration, I searched for finance internships in Houston, Texas. The agent returned 11 job listings and saved all 11 to Google Sheets. Existing Adzuna job IDs are updated rather than inserted again.</p>
+    <div class="diagram">User prompt → LangChain search agent → Adzuna API → LangChain Sheets agent → Google Sheets
+    </div>
+    <p>In a successful demonstration, I searched for finance internships in Houston, Texas. The agent returned 11 job
+        listings and saved all 11 to Google Sheets. Existing Adzuna job IDs are updated rather than inserted again.</p>
     <div class="case-grid" style="margin-top:28px;">
-        <div><span class="eyebrow">DEMONSTRATION RESULT</span><h2>11 listings saved</h2><p>11 new records, 0 existing records updated in this run.</p></div>
-        <div><span class="eyebrow">SYSTEM ARCHITECTURE</span><h2>2 LangChain agents</h2><p>One searches for jobs; the other saves structured results.</p></div>
+        <div><span class="eyebrow">DEMONSTRATION RESULT</span>
+            <h2>11 listings saved</h2>
+            <p>11 new records, 0 existing records updated in this run.</p>
+        </div>
+        <div><span class="eyebrow">SYSTEM ARCHITECTURE</span>
+            <h2>2 LangChain agents</h2>
+            <p>One searches for jobs; the other saves structured results.</p>
+        </div>
     </div>
     <figure class="device detail-device">
         <div class="chrome">● ● ● / VS Code terminal</div>
-        <img src="{% static 'portfolio/images/job_search_terminal.webp' %}" alt="Python terminal showing the Houston finance internship search and successful saving of 11 job listings" loading="lazy">
+        <img src="{% static 'portfolio/images/job_search_terminal.webp' %}"
+            alt="Python terminal showing the Houston finance internship search and successful saving of 11 job listings"
+            loading="lazy">
         <figcaption style="padding:12px;">01 / Successful agent execution (authorization details omitted)</figcaption>
     </figure>
     <figure class="device detail-device">
         <div class="chrome">● ● ● / Google Sheets</div>
-        <img src="{% static 'portfolio/images/job_search_results.webp' %}" alt="Google Sheets Jobs tab containing 11 job listings returned by the agent" loading="lazy">
+        <img src="{% static 'portfolio/images/job_search_results.webp' %}"
+            alt="Google Sheets Jobs tab containing 11 job listings returned by the agent" loading="lazy">
         <figcaption style="padding:12px;">02 / Actual structured job-search results</figcaption>
     </figure>
-    <a class="btn" href="https://docs.google.com/spreadsheets/d/140skE9ZAvSjOAr8qn2jGLesdOG8S0jQKIm82pfPWPxQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View Google Sheets results ↗</a>
+    <a class="btn"
+        href="https://docs.google.com/spreadsheets/d/140skE9ZAvSjOAr8qn2jGLesdOG8S0jQKIm82pfPWPxQ/edit?usp=sharing"
+        target="_blank" rel="noopener noreferrer">View Google Sheets results ↗</a><a
+        href="https://github.com/madisonharding1/LangChain-Job-Search" target="_blank" rel="noopener noreferrer"
+        class="btn btn-outline">
+        View GitHub Repository ↗
+    </a>
     {% elif project.slug == 'digit-classification' %}
     <div class="diagram">Labeled digits → Train → Predict → Evaluate</div>
     <h2>Handwritten Digit Dataset</h2>
-    <img src="{% static 'portfolio/images/ml_digits.png' %}" alt="Samples of handwritten digits from 0 to 9" style="width:100%; max-width:850px;">
+    <img src="{% static 'portfolio/images/ml_digits.png' %}" alt="Samples of handwritten digits from 0 to 9"
+        style="width:100%; max-width:850px;">
     <p>The model uses 8-by-8 pixel images of handwritten digits to learn and recognize numerical patterns.</p>
     <h2>Model Performance</h2>
     <p><strong>97.78% classification accuracy</strong> | 440 correct predictions out of 450 test samples.</p>
-    <img src="{% static 'portfolio/images/ml_confusion_matrix.png' %}" alt="Confusion matrix for handwritten digit classification" style="width:100%; max-width:750px;">
-    <p>The diagonal shows correct classifications, while off-diagonal values show mistakes. These errors reveal where the model could benefit from further refinement.</p>
+    <img src="{% static 'portfolio/images/ml_confusion_matrix.png' %}"
+        alt="Confusion matrix for handwritten digit classification" style="width:100%; max-width:750px;">
+    <p>The diagonal shows correct classifications, while off-diagonal values show mistakes. These errors reveal where
+        the model could benefit from further refinement.</p>
     {% elif project.slug == 'pickleball' %}
     <div class="diagram">League setup → Schedule → Score → Standings</div>
     <p class="muted">Explore the actual application through the live demo above.</p>
