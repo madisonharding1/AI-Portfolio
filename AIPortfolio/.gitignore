@@ -1,0 +1,8 @@
+.venv/
+django_venv/
+__pycache__/
+*.pyc
+*.sqlite3
+.env
+staticfiles/
+source_materials/
